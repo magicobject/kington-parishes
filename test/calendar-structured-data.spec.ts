@@ -38,7 +38,14 @@ test("calendar.html's Event structured data matches src/events.config.mjs exactl
   // applied — read it from the data rather than assuming which real-world
   // date the build ran on.
   const cutoff = actual[0].startDate.slice(0, 10);
-  const expected = expandEvents().filter((e: { date: string }) => e.date >= cutoff);
+  // The Common Worship Sunday names (`liturgical`) are calendar labels, not
+  // events anyone attends, so they are deliberately left out of the markup.
+  const expected = expandEvents().filter((e: { date: string; liturgical?: boolean }) => e.date >= cutoff && !e.liturgical);
+  const sundayNames = new Set(
+    expandEvents().filter((e: { liturgical?: boolean }) => e.liturgical).map((e: { title: string }) => e.title),
+  );
+  expect(sundayNames.size).toBeGreaterThan(0);
+  for (const event of actual) expect(sundayNames.has(event.name)).toBe(false);
 
   expect(actual).toHaveLength(expected.length);
   for (let i = 0; i < expected.length; i++) {

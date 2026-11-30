@@ -9,6 +9,13 @@
 // outputs follow automatically.
 
 import { CHURCHES } from './churches.config.mjs';
+import { sundayEntries } from './liturgical-calendar.mjs';
+
+// The Common Worship name of every Sunday (e.g. "Second Sunday of Advent") is
+// worked out by src/liturgical-calendar.mjs and shown as an all-day entry.
+// Extend SUNDAY_NAMES_UNTIL to carry it into the next year.
+export const SUNDAY_NAMES_FROM = '2026-12-06';
+export const SUNDAY_NAMES_UNTIL = '2027-12-31';
 
 // Special services, concerts and one-off events. Recurring weekly community
 // activities go in RECURRING_SERIES below instead. A whole-day entry (no
@@ -162,7 +169,7 @@ export function expandEvents() {
   const recurring = RECURRING_SERIES.flatMap(expandSeries);
   // All-day events have no `time`, so they sort as '' — ahead of that day's
   // timed events.
-  return [...ONE_OFF_EVENTS, ...recurring].sort((a, b) =>
+  return [...ONE_OFF_EVENTS, ...recurring, ...sundayEntries(SUNDAY_NAMES_FROM, SUNDAY_NAMES_UNTIL)].sort((a, b) =>
     a.date === b.date ? (a.time || '').localeCompare(b.time || '') : a.date.localeCompare(b.date));
 }
 

@@ -287,7 +287,8 @@ function renderEventsToken(html) {
 // keep listing events from months back.
 function eventStructuredData(pageUrl) {
   const events = expandEvents()
-    .filter((e) => e.date >= todayStr)
+    // A Sunday's liturgical name is a label, not an event anyone attends.
+    .filter((e) => e.date >= todayStr && !e.liturgical)
     .map((e) => ({
       '@context': 'https://schema.org',
       '@type': 'Event',
