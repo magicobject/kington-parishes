@@ -4,9 +4,9 @@
 // (the computus below) and Advent Sunday (the Sunday on or nearest 30 Nov).
 //
 // Choices where Common Worship leaves a parish a choice:
-//  - Candlemas moves to the Sunday between 28 Jan and 3 Feb (permitted by
-//    Common Worship), so that Sunday is "The Presentation of Christ in the
-//    Temple (Candlemas)".
+//  - Candlemas stays on 2 February (Common Worship also allows it to move to
+//    the Sunday between 28 Jan and 3 Feb; this site does not), so Sundays up
+//    to 1 February are numbered Sundays of Epiphany.
 //  - The Baptism of Christ is the first Sunday after 6 January.
 //  - All Saints' Sunday, Mothering Sunday and Remembrance Sunday are left out
 //    of the names: they are optional or secular overlays, and the site lists
@@ -97,10 +97,11 @@ export function sundayName(isoDay) {
   // After the Epiphany, up to Lent.
   if (date < lentStart) {
     if (month === 1 && day <= 13) return 'The Baptism of Christ';
-    const isCandlemasSunday = (month === 1 && day >= 28) || (month === 2 && day <= 3);
-    if (isCandlemasSunday) return 'The Presentation of Christ in the Temple (Candlemas)';
-    if (month === 1) {
-      const epiphanyNumber = Math.floor((day - 7) / 7) + 1; // 14-20 Jan is the Second Sunday
+    // Up to Candlemas (2 Feb) the Sundays are numbered from the Baptism of Christ.
+    const isBeforeCandlemas = month === 1 || (month === 2 && day === 1);
+    if (isBeforeCandlemas) {
+      const baptismSunday = addDays(utcDate(year, 1, 7), (7 - utcDate(year, 1, 7).getUTCDay()) % 7);
+      const epiphanyNumber = daysBetween(baptismSunday, date) / 7 + 1;
       return `${ORDINALS[epiphanyNumber]} Sunday of Epiphany`;
     }
     const sundaysBeforeLent = daysBeforeLent / 7;

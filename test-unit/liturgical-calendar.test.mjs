@@ -26,6 +26,7 @@ describe('sundayName', () => {
   });
 
   test('names the key Sundays of Lent, Easter and Trinity in 2027', () => {
+    assert.equal(sundayName('2027-01-31'), 'Fourth Sunday of Epiphany');
     assert.equal(sundayName('2027-02-07'), 'Sunday next before Lent');
     assert.equal(sundayName('2027-02-14'), 'First Sunday of Lent');
     assert.equal(sundayName('2027-03-14'), 'Fifth Sunday of Lent');
