@@ -276,7 +276,7 @@ function renderEventsToken(html) {
   return html.replace(/\{\{EVENTS_NOSCRIPT\}\}/g, () =>
     ONE_OFF_EVENTS.map((e) => {
       const suffix = e.location ? ` — ${escapeHtml(e.location)}` : '';
-      return `          <li>${formatEventDate(e.date)}, ${formatEventTime(e)} — ${escapeHtml(e.title)}${suffix}</li>`;
+      return `          <li>${formatEventDate(e.date)}${e.allDay ? '' : ', ' + formatEventTime(e)} — ${escapeHtml(e.title)}${suffix}</li>`;
     }).join('\n'));
 }
 

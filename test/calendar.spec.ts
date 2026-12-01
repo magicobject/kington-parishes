@@ -96,7 +96,7 @@ test('a day with more than two events shows a "+N more" chip, but the full list 
   await expect(page.locator('#cal-agenda')).toContainText('Evening BBQ');
 });
 
-test('a whole-day event shows "All day" instead of a time, ahead of that day\'s timed events', async ({ page }) => {
+test('a whole-day event shows no time, ahead of that day\'s timed events', async ({ page }) => {
   await page.route('**/js/calendar-events.js?v=*', (route) =>
     route.fulfill({
       contentType: 'application/javascript',
@@ -110,12 +110,13 @@ test('a whole-day event shows "All day" instead of a time, ahead of that day\'s 
   await gotoMonth(page, 'December 2026');
 
   const cell = page.locator('.cal-day[data-date="2026-12-25"]');
-  await expect(cell.locator('.cal-chip').nth(0)).toHaveText('All day Christmas Day');
+  await expect(cell.locator('.cal-chip').nth(0)).toHaveText('Christmas Day');
 
   await cell.click();
   const agendaItems = page.locator('#cal-agenda .cal-agenda-list li');
   await expect(agendaItems).toHaveCount(2);
-  await expect(agendaItems.nth(0).locator('.cal-agenda-time')).toHaveText('All day');
+  await expect(agendaItems.nth(0).locator('.cal-agenda-time')).toHaveCount(0);
+  await expect(agendaItems.nth(0)).not.toContainText('All day');
   await expect(agendaItems.nth(0)).toContainText('Christmas Day');
   await expect(agendaItems.nth(0)).not.toContainText('undefined');
   await expect(agendaItems.nth(1)).toContainText('Christmas Morning Service');
