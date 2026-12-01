@@ -19,8 +19,8 @@ export const SUNDAY_NAMES_UNTIL = '2027-12-31';
 
 // Special services, concerts and one-off events. Recurring weekly community
 // activities go in RECURRING_SERIES below instead. A whole-day entry (no
-// specific time) takes `allDay: true` in place of `time` — it lists as "All
-// day", sorts ahead of that day's timed events, and gets a date-only
+// specific time) takes `allDay: true` in place of `time` — it lists with
+// no time, sorts ahead of that day's timed events, and gets a date-only
 // startDate in the structured data.
 export const ONE_OFF_EVENTS = [
   { date: '2026-06-07', time: '18:00', title: 'Junior Praise', location: 'Old Radnor' },
@@ -182,10 +182,10 @@ export function formatTime12h(time24) {
   return `${h12}:${pad(m)}${period}`;
 }
 
-// An event's time as listed: "All day" for a whole-day entry, otherwise the
+// An event's time as listed: empty for a whole-day entry (all day is implicit), otherwise the
 // 12h time.
 export function formatEventTime(e) {
-  return e.allDay ? 'All day' : formatTime12h(e.time);
+  return e.allDay ? '' : formatTime12h(e.time);
 }
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

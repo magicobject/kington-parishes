@@ -32,9 +32,13 @@
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function dateStr(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
-  // Whole-day events (allDay: true) have no time — show "All day" instead.
+  // Whole-day events (allDay: true) have no time and show none: "all day" is implicit.
   function formatEventTime(ev) {
-    return ev.allDay ? 'All day' : formatTime(ev.time);
+    return ev.allDay ? '' : formatTime(ev.time);
+  }
+  // The time followed by a space, or nothing for a whole-day event.
+  function timePrefix(ev) {
+    return ev.allDay ? '' : formatEventTime(ev) + ' ';
   }
 
   function formatTime(t) {
@@ -84,7 +88,7 @@
       html += '<p class="cal-agenda-empty">Nothing on our calendar for this day.</p>';
     } else {
       html += '<ul class="cal-agenda-list">' + evs.map(function (ev) {
-        return '<li><span class="cal-agenda-time">' + formatEventTime(ev) + '</span>' +
+        return '<li>' + (ev.allDay ? '' : '<span class="cal-agenda-time">' + formatEventTime(ev) + '</span>') +
           '<span class="cal-agenda-title">' + escapeHtml(ev.title) + '</span>' +
           (ev.location ? '<span class="cal-agenda-location">' + escapeHtml(ev.location) + '</span>' : '') +
           '</li>';
@@ -116,12 +120,12 @@
       if (evs.length) classes.push('cal-day--has-events');
 
       var chipsHtml = evs.slice(0, 2).map(function (ev) {
-        return '<span class="cal-chip">' + formatEventTime(ev) + ' ' + escapeHtml(ev.title) + '</span>';
+        return '<span class="cal-chip">' + timePrefix(ev) + escapeHtml(ev.title) + '</span>';
       }).join(' ');
       // The button's visible text, which its accessible name must start with (WCAG 2.5.3 Label in Name).
       var visibleText = String(cellDate.getDate());
       evs.slice(0, 2).forEach(function (ev) {
-        visibleText += ' ' + formatEventTime(ev) + ' ' + ev.title;
+        visibleText += ' ' + timePrefix(ev) + ev.title;
       });
       if (evs.length > 2) {
         chipsHtml += ' <span class="cal-chip cal-chip--more">+' + (evs.length - 2) + ' more</span>';

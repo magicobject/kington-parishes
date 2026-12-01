@@ -90,8 +90,8 @@ describe('formatTime12h', () => {
 });
 
 describe('formatEventTime', () => {
-  test('a whole-day event reads "All day"', () => {
-    assert.equal(formatEventTime({ date: '2026-12-25', allDay: true, title: 'Christmas Day' }), 'All day');
+  test('a whole-day event shows no time', () => {
+    assert.equal(formatEventTime({ date: '2026-12-25', allDay: true, title: 'Christmas Day' }), '');
   });
 
   test('a timed event reads as its 12h time', () => {
