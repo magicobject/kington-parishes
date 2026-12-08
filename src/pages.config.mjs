@@ -373,6 +373,21 @@ export const PAGES = [
     active: null,
     header: true,
   },
+  // The wall-screen carousel: opens full screen, cycles the noticeboard
+  // posters and the next three weeks of calendar events, forever. Not in
+  // NAV/FOOTER_NAV; `unlisted` keeps it out of search and the sitemap, and it
+  // has no header or footer because it fills the screen. See public/js/loop.js.
+  {
+    slug: 'loop',
+    title: "What's on — Kington Parishes",
+    description: 'A rolling display of what is coming up across the Kington Parishes, for a screen on a wall.',
+    active: null,
+    header: false,
+    footer: false,
+    unlisted: true,
+    robots: 'noindex, nofollow',
+    headHtml: '<script src="/js/calendar-events.js" defer></script>\n<script src="/js/loop.js" defer></script>',
+  },
   {
     slug: 'updates',
     title: 'Site Updates — Kington Parishes',
