@@ -30,7 +30,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
-    "node-html-parser": "^9.0.7",
+    "node-html-parser": "^9.0.10",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
