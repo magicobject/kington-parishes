@@ -28,7 +28,7 @@
   "homepage": "https://github.com/magicobject/kington-parishes#readme",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "node-html-parser": "^9.0.20",
     "tsx": "^4.23.15",
