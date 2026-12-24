@@ -84,7 +84,11 @@ export const ONE_OFF_EVENTS = [
   { date: '2026-12-11', time: '18:30', title: 'Carols at the Oxford', location: '' },
   { date: '2026-12-18', time: '18:00', title: 'Carol Service', location: "St Mary's, Kington" },
   { date: '2026-12-20', time: '10:00', title: 'Morning Praise', location: "St Mary's, Kington" },
+  { date: '2026-12-24', time: '16:00', title: 'Crib Service', location: "St Mary's, Kington" },
+  { date: '2026-12-24', time: '23:30', title: 'Midnight Mass', location: "St Mary's, Kington" },
+  { date: '2026-12-25', time: '10:00', title: 'Holy Communion', location: "St Mary's, Kington" },
   { date: '2026-12-27', time: '10:00', title: 'Combined benefice service', location: "St Mary's, Kington" },
+  { date: '2027-01-03', time: '18:00', title: 'Praise & Prayer in the Evening (PPE)', location: "St Mary's, Kington" },
   { date: '2027-01-08', time: '19:00', title: 'Winter Evening Photography Workshop (7 to 8.30pm, free, book by email)', location: "St Stephen's, Old Radnor" },
   { date: '2027-07-24', time: '14:00', title: 'Wedding', location: "St Mary's, Kington" },
 ];
