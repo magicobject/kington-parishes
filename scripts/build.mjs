@@ -19,6 +19,7 @@ import { NEWSLETTER_ISSUES } from '../src/newsletter.config.mjs';
 import { ONE_OFF_EVENTS, expandEvents, placeFor, formatEventTime, formatEventDate } from '../src/events.config.mjs';
 import { ensureSectionIds, extractSearchEntries, isSearchablePage, isIndexable, isHelpPage } from './build-search-index.mjs';
 import { splitNewsletterIssues, formatIssueMonth } from './newsletter-issues.mjs';
+import { renderNoticeArchive, withoutNoticeArchive } from './notice-archive.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -265,6 +266,12 @@ function renderChurchMapTokens(html) {
     });
 }
 
+// {{NOTICE_ARCHIVE}} on services.html -> a hidden copy of every dated card on
+// the home page's noticeboard (see scripts/notice-archive.mjs).
+function renderNoticeArchiveToken(html) {
+  return html.replaceAll('{{NOTICE_ARCHIVE}}', () => renderNoticeArchive(read('src/pages/index.html')));
+}
+
 // {{EVENTS_NOSCRIPT}} on calendar.html -> the same plain-text fallback list
 // that used to be hand-typed there and hand-mirrored against ONE_OFF_EVENTS
 // in public/js/calendar-events.js. Only one-off events, not the recurring
@@ -398,10 +405,10 @@ for (const page of PAGES) {
   // not unexpanded tokens. Every heading then gets a real, working anchor
   // before anything else touches this page's content — search results and
   // the page itself can never disagree about where a section actually is.
-  const content = ensureSectionIds(renderJourneyNavToken(renderChurchMapTokens(renderEventsToken(renderNewsletterTokens(renderPeopleTokens(renderSafeguardingEssentials(read(`src/pages/${page.slug}.html`).trimEnd())))))));
+  const content = ensureSectionIds(renderJourneyNavToken(renderChurchMapTokens(renderEventsToken(renderNewsletterTokens(renderPeopleTokens(renderSafeguardingEssentials(renderNoticeArchiveToken(read(`src/pages/${page.slug}.html`).trimEnd()))))))));
 
   if (isIndexable(page)) {
-    const resolvedForSearch = replaceTokens(content, tokens);
+    const resolvedForSearch = replaceTokens(withoutNoticeArchive(content), tokens);
     const entries = extractSearchEntries(resolvedForSearch, page);
     // Help-guide entries are indexed but kept in their own search scope —
     // public/js/search-ui.js only surfaces them while already on a help
